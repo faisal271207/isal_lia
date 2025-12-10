@@ -1,0 +1,59 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Heart Animation</title>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        overflow: hidden;
+    }
+    canvas {
+        display: block;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function heartA(k) {
+    return 15 * Math.sin(k) ** 3;
+}
+
+function heartB(k) {
+    return 12 * Math.cos(k)
+         - 5 * Math.cos(2 * k)
+         - 2 * Math.cos(3 * k)
+         - Math.cos(4 * k);
+}
+
+let i = 0;
+
+function draw() {
+    if (i > 6000) return;
+
+    let x = heartA(i) * 20 + canvas.width / 2;
+    let y = -heartB(i) * 20 + canvas.height / 2;
+
+    ctx.fillStyle = "red";
+    ctx.fillRect(x, y, 2, 2);
+
+    i += 0.1;
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
